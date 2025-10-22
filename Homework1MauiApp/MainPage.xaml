@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Homework1MauiApp.MainPage"
+             Title="Анкета" >
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="20">
+            
+            <VerticalStackLayout Spacing="5">
+                <Label 
+                    Text="Фамилия"
+                    FontAttributes="Bold" />
+                <Entry
+                    x:Name="LastNameEntry" 
+                    Placeholder="Введите фамилию" 
+                    Margin="0,0,0,10"
+                    HeightRequest="45" />
+            </VerticalStackLayout>
+            
+            <VerticalStackLayout Spacing="5">
+                <Label 
+                    Text="Имя"
+                    FontAttributes="Bold" />
+                <Entry
+                    x:Name="FirstNameEntry" 
+                    Placeholder="Введите имя" 
+                    Margin="0,0,0,10"
+                    HeightRequest="45" />
+            </VerticalStackLayout>
+            
+            <VerticalStackLayout Spacing="5">
+                <Label 
+                    Text="Отчество"
+                    FontAttributes="Bold" />
+                <Entry
+                    x:Name="MiddleNameEntry" 
+                    Placeholder="Введите отчество" 
+                    Margin="0,0,0,10"
+                    HeightRequest="45" />
+            </VerticalStackLayout>
+            
+            <VerticalStackLayout Spacing="5">
+                <Label 
+                    Text="Возраст" 
+                    FontAttributes="Bold" />
+                <Label 
+                    x:Name="AgeLabel"
+                    Text="0 лет"
+                    FontSize="18"
+                    TextColor="#FF4169E1"
+                    HorizontalOptions="Center"
+                    FontAttributes="Bold" />
+                <StackLayout 
+                    Orientation="Horizontal" 
+                    Spacing="15" 
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center" >
+                    <Slider 
+                        x:Name="AgeSlider"
+                        Minimum="0"
+                        Maximum="115"
+                        WidthRequest="200"
+                        ValueChanged="OnAgeSliderChanged" />
+                    <Stepper 
+                        x:Name="AgeStepper"
+                        Minimum="0"
+                        Maximum="115"
+                        Increment="1"
+                        ValueChanged="OnAgeStepperChanged"
+                        Scale="0.7" />
+                </StackLayout>
+            </VerticalStackLayout>
+            
+            <VerticalStackLayout Spacing="5">
+                <Label 
+                    Text="Номер телефона" 
+                    FontAttributes="Bold" />
+                <Entry 
+                    x:Name="PhoneEntry"
+                    Keyboard="Telephone"
+                    Placeholder="Введите номер телефона"
+                    TextChanged="OnPhoneTextChanged" 
+                    Margin="0,0,0,10"
+                    HeightRequest="45" />
+            </VerticalStackLayout>
+            
+            <VerticalStackLayout Spacing="5">
+                <Label 
+                    Text="Пол"
+                    FontAttributes="Bold" />
+                <Frame 
+                    Padding="10" 
+                    BorderColor="#D0D0D0" 
+                    CornerRadius="8" >
+                    
+                    <VerticalStackLayout>
+                        <RadioButton 
+                            x:Name="MaleRadio" 
+                            Content="Мужской" 
+                            GroupName="Gender" />
+                        <RadioButton 
+                            x:Name="FemaleRadio" 
+                            Content="Женский" 
+                            GroupName="Gender" />
+                        
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+            
+            <HorizontalStackLayout 
+                Spacing="10"
+                VerticalOptions="Center" >
+                <Label 
+                    Text="Согласие с условиями" 
+                    FontAttributes="Bold" 
+                    VerticalOptions="Center" />
+                <Switch 
+                    x:Name="AgreementSwitch" 
+                    Toggled="OnAgreementToggled" />
+            </HorizontalStackLayout>
+            
+            <Button 
+                x:Name="SubmitButton"
+                Text="Отправить"
+                FontAttributes="Bold"
+                TextColor="White"
+                BackgroundColor="#FF4169E1"
+                IsEnabled="False"
+                CornerRadius="8"
+                HeightRequest="50"
+                Clicked="OnSubmitClicked" />
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
